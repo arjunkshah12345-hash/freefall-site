@@ -6,10 +6,11 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /* The fall: every section names an altitude (km), a camera pitch and how much cloud is in your face. */
-const stops = [...document.querySelectorAll("[data-sky]")].map((el) => ({ el, v: el.dataset.sky.split(",").map(Number) }));
+const stops = [...document.querySelectorAll("[data-sky]")].map((el) => ({ el, views: [el.dataset.sky, el.dataset.skyTall ?? el.dataset.sky].map((s) => s.split(",").map(Number)) }));
 let marks = [];
 const measure = () => {
-  marks = stops.map(({ el, v }) => {
+  marks = stops.map(({ el, views }) => {
+    const v = views[+(innerWidth < 680)];
     const top = el.getBoundingClientRect().top + scrollY, h = el.offsetHeight, vh = innerHeight;
     // Hold the view while a section fills the screen; move only between sections.
     // Cloud has to arrive before its dark text does, and stay until that text has gone.
@@ -25,8 +26,9 @@ const viewAt = (y) => {
   }
 };
 
-const canvas = $("#sky"), bar = $(".bar"), altText = $("#alt");
+const canvas = $("#sky"), altText = $("#alt");
 let sky = null, gold = 0, goldTo = 0, cam = null, last = 0, clock = 12, travel = 0, lastDraw = 0;
+let seenY = -1; const gust = { x: 0, y: 0, power: 0 };
 let quality = 0.5, slow = 0, quick = 0;
 try { sky = createSky(canvas); } catch (e) { console.warn("Sky unavailable, showing the still picture.", e); }
 canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); sky = null; root.classList.remove("gl"); });
@@ -38,11 +40,15 @@ const fit = () => {
   resizeSky();
 };
 // Render at most ~0.45 megapixels of cloud and let the screen scale it up; clouds are soft.
+let words = [];
+const shapeWords = () => { for (const w of words) { w.cloud.shape(); w.width = w.el.offsetWidth; } };
 const resizeSky = () => { const k = Math.min(1, Math.sqrt((900000 * quality) / (innerWidth * innerHeight))); sky?.size(innerWidth * k, innerHeight * k); };
 
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const rolled = scrollY !== seenY; seenY = scrollY;
+  gust.power *= Math.exp(-dt * 1.4);
   const want = viewAt(scrollY);
   if (!want) return;
   cam ??= [...want];
@@ -51,27 +57,34 @@ function frame(now) {
   cam = cam.map((a, k) => { const d = (want[k] - a) * ease; moved += Math.abs(d); return a + d; });
   const g = (goldTo - gold) * (calm.matches ? 1 : 1 - Math.exp(-dt * 1.6)); gold += g; moved += Math.abs(g);
   altText.textContent = (Math.round(cam[0] * 100) * 10).toLocaleString("en-US");
-  const busy = moved > 0.0006;
+  const busy = moved > 0.0006 || rolled;
   if (!sky || document.hidden) return;
   if (!busy && (calm.matches ? lastDraw && now - lastDraw < 1000 : now - lastDraw < 30)) return;
   const gap = now - lastDraw; lastDraw = now;
   if (!calm.matches) { clock += dt * 1; travel += dt * 0.006; }
   sky.draw({ time: clock * 2, alt: cam[0], pitch: cam[1], gold, fog: cam[2], travel, still: calm.matches ? 0 : busy ? clamp(0.72 - moved * 14, 0, 0.72) : 0.88 });
+  for (const w of words) {
+    const rect = w.el.getBoundingClientRect(), vh = innerHeight;
+    if (rect.bottom < -60 || rect.top > vh + 60) { if (!calm.matches) w.gone = 1; continue; }
+    // Words gather out of mist as they arrive, and thin out again as you fall past them.
+    const aim = root.classList.contains("gone") ? 1 : calm.matches ? 0 : Math.max(clamp((rect.top - vh * 0.72) / (vh * 0.25)), clamp((vh * 0.10 - rect.top - rect.height * 0.5) / (vh * 0.18)));
+    w.gone += (aim - w.gone) * (calm.matches ? 1 : 1 - Math.exp(-Math.min(gap, 100) / 1000 * 2.4));
+    w.cloud.draw({ rect, sharp: clamp(quality * 1.6, 0.35, 0.8), time: clock * 2, gold, gone: w.gone, gust: gust.power, wind: gust });
+  }
   if (!root.classList.contains("gl")) root.classList.add("gl");
   // Trade sharpness for smoothness on slow machines.
   if (busy && gap < 250) { gap > 26 ? slow++ : quick++; }
   if (slow > 14 && slow > quick && quality > 0.12) { quality *= 0.65; slow = quick = 0; resizeSky(); }
   if (quick > 200) slow = quick = 0;
 }
-// The menu steps aside on the way down and returns on the way up.
-let lastY = scrollY, job = null;
-const menu = () => {
-  const y = scrollY;
-  bar.classList.toggle("solid", y > 60);
-  if (Math.abs(y - lastY) > 4) { bar.classList.toggle("away", y > lastY && y > 60 && !job); lastY = y; }
-};
-addEventListener("scroll", menu, { passive: true });
-addEventListener("resize", fit);
+let job = null;
+addEventListener("pointermove", (e) => {
+  if (e.pointerType === "touch") return;
+  const speed = Math.hypot(e.movementX, e.movementY);
+  gust.x += (e.clientX - gust.x) * 0.5; gust.y += (e.clientY - gust.y) * 0.5;
+  gust.power = Math.min(0.3, gust.power + speed * 0.004);
+}, { passive: true });
+addEventListener("resize", () => { fit(); if (words.some((w) => w.width !== w.el.offsetWidth)) shapeWords(); });
 new ResizeObserver(measure).observe($("#page"));
 document.fonts.ready.then(measure);
 
@@ -172,7 +185,7 @@ async function run(text) {
   job?.stop();
   const j = { cancel: [], stop() { this.cancel.splice(0).forEach((f) => f()); } };
   const r = pill.getBoundingClientRect();
-  job = j; bar.classList.remove("away"); at = { x: r.left + r.width / 2, y: r.top - 10 }; place();
+  job = j; at = { x: r.left + r.width / 2, y: r.top - 10 }; place();
   say.value = text; pill.classList.add("busy"); runBtn.hidden = true; stopBtn.hidden = false;
   const focusBack = document.activeElement === say || pill.contains(document.activeElement);
   let end;
@@ -203,7 +216,7 @@ $("#again").addEventListener("click", () => setTimeout(() => say.focus({ prevent
 
 /* The dialog figure plays while you can see it, and rests finished. */
 const stage = $("#stage"), typed = $("#typed"), field = $(".field"), ok = $("#ok"), figCur = $("#fig-cur"), steps = [...$("#steps").children];
-const words = typed.textContent;
+const phrase = typed.textContent;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const figTo = (el, fx, fy) => {
   const a = stage.querySelector(".win").getBoundingClientRect(), b = el.getBoundingClientRect();
@@ -217,7 +230,7 @@ async function play() {
   while (seen) {
     typed.textContent = ""; field.classList.remove("on"); step(0); await sleep(500);
     figTo(field, 0.4, 0.4); await sleep(800); field.classList.add("on"); await sleep(350);
-    step(1); for (let i = 1; i <= words.length; i++) { typed.textContent = words.slice(0, i); await sleep(38); }
+    step(1); for (let i = 1; i <= phrase.length; i++) { typed.textContent = phrase.slice(0, i); await sleep(38); }
     await sleep(300); step(2); figTo(ok, 0.55, 0.5); await sleep(800);
     ok.classList.add("hit"); await sleep(170); ok.classList.remove("hit"); field.classList.remove("on"); await sleep(250);
     steps.forEach((s) => (s.className = "")); await sleep(2600);
@@ -227,4 +240,8 @@ async function play() {
 figTo(ok, 0.55, 0.5);
 if (!calm.matches) new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) play(); }, { threshold: 0.4 }).observe(stage);
 
-fit(); menu(); requestAnimationFrame(frame);
+fit();
+document.fonts.load("900 expanded 100px Archivo").catch(() => {}).then(() => {
+  if (sky) { words = [...document.querySelectorAll(".cloud")].map((el, i) => ({ el, gone: calm.matches ? 0 : 1, cloud: sky.letters(el, i * 0.37) })); shapeWords(); }
+  requestAnimationFrame(frame);
+});
