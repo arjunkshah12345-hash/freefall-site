@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freefall: an open-source agent for your desktop</title>
+<meta name="description" content="Say or type what you want done. Freefall reads the screen and works the mouse and keyboard for you. Free and open source, for macOS, Windows and Linux.">
+<meta name="theme-color" content="#0b347f">
+<meta property="og:title" content="Freefall: say it, then let go">
+<meta property="og:description" content="A free, open-source agent that works your mouse and keyboard on macOS, Windows and Linux.">
+<meta property="og:image" content="https://arjunkshah12345-hash.github.io/freefall-site/assets/sky.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#top">Freefall</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#models">Models</a>
+    <a href="#ripcord">Safety</a>
+    <button type="button" id="sunset" aria-pressed="false">Sunset</button>
+    <a class="go" id="nav-get" href="#get">Get Freefall</a>
+  </nav>
+</header>
+
+<p class="alt" aria-hidden="true"><span id="alt">4,000</span> m</p>
+
+<main id="page">
+  <section class="hero" id="top" data-sky="4,-.06,0">
+    <h1>Say it, <span>then let go.</span></h1>
+    <p class="lead">Freefall is a free, open-source agent for macOS, Windows and Linux. Tell it what you want done and it works the mouse and keyboard for you.</p>
+    <div class="try">
+      <div class="slot"><div class="pill" id="pill" data-ui>
+        <div id="top-row" aria-live="polite"></div>
+        <form id="ask">
+          <span class="grip" aria-hidden="true"></span>
+          <input id="say" type="text" autocomplete="off" enterkeyhint="go" aria-label="Tell Freefall what to do with this page" placeholder="Tell this page what to do">
+          <button type="submit" id="run" aria-label="Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg></button>
+          <button type="button" id="stop" aria-label="Stop" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+        </form>
+      </div></div>
+      <div class="tricks">
+        <button type="button">Turn this into a sunset</button>
+        <button type="button">Take me to the download</button>
+        <button type="button">Delete this website</button>
+      </div>
+      <p class="fine">A scripted demo with no model behind it. The app takes any request.</p>
+    </div>
+  </section>
+
+  <section class="how" id="how" data-sky="3.5,.60,0">
+    <div class="words">
+      <h2 class="rise">It reads the screen, <span>then acts.</span></h2>
+      <p class="rise">Freefall asks your system what is on screen: every button, field and label, by name. When names aren’t enough, it looks at a picture of the screen too.</p>
+      <p class="rise">Each action runs as soon as the model has written it, so the cursor is already moving while the rest of the plan arrives.</p>
+    </div>
+    <figure class="rise">
+      <div class="stage" id="stage" data-ui>
+        <div class="win">
+          <p class="title">Freefall check</p>
+          <div class="body">
+            <label>Your name</label>
+            <div class="field"><span id="typed">hello from Freefall</span></div>
+            <div class="btns"><span>Cancel</span><span class="ok" id="ok">OK</span></div>
+          </div>
+          <b class="tag" style="left:24px;top:104px">3</b><b class="tag" style="right:122px;bottom:14px">5</b><b class="tag" style="right:22px;bottom:14px">6</b>
+          <svg class="cur" id="fig-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.500 20 12l-7.200 1.600L9.600 20.500z"/></svg>
+        </div>
+        <ol id="steps"><li>Click the field “Your name”</li><li>Type “hello from Freefall”</li><li>Click the button “OK”</li></ol>
+      </div>
+      <figcaption>The test every build has to pass: fill in a real dialog on macOS, Windows and Linux.</figcaption>
+    </figure>
+  </section>
+
+  <section class="models" id="models" data-sky="2.15,-.1,.88">
+    <h2 class="rise">Bring any model.</h2>
+    <p class="lead rise">There is no Freefall account and no telemetry. Pick a model on your own computer or one you already pay for. Keys stay in your system’s keychain.</p>
+    <dl>
+      <div class="rise"><dt>Ollama</dt><dd>Runs on your computer. Free, with no key, and your screen never leaves the machine.</dd></div>
+      <div class="rise"><dt>Anthropic</dt><dd>Claude models, with your own key.</dd></div>
+      <div class="rise"><dt>OpenAI</dt><dd>GPT models, with your own key.</dd></div>
+      <div class="rise"><dt>Gemini</dt><dd>Google’s models, with your own key.</dd></div>
+      <div class="rise"><dt>Groq</dt><dd>Open models, hosted on Groq’s hardware.</dd></div>
+      <div class="rise"><dt>OpenRouter</dt><dd>Many providers behind one key.</dd></div>
+      <div class="rise"><dt>Anything else</dt><dd>LM Studio, llama.cpp, vLLM: any server that speaks the OpenAI format.</dd></div>
+    </dl>
+    <p class="after rise">A hosted model receives what is on your screen while it works. A local one keeps it with you.</p>
+  </section>
+
+  <section class="systems" id="systems" data-sky="1.05,-.42,0">
+    <h2 class="rise">One app, <span>three systems.</span></h2>
+    <div class="shots">
+      <figure class="rise"><img src="assets/windows.webp" width="633" height="666" loading="lazy" alt="Freefall’s setup window running on Windows"><figcaption><strong>Windows</strong> Fills in a real dialog in testing.</figcaption></figure>
+      <figure class="rise"><img src="assets/macos.webp" width="633" height="666" loading="lazy" alt="Freefall’s setup window running on macOS"><figcaption><strong>macOS</strong> Fills in a real dialog in testing.</figcaption></figure>
+      <figure class="rise"><img src="assets/linux.webp" width="633" height="666" loading="lazy" alt="Freefall’s setup window running on Linux"><figcaption><strong>Linux</strong> Passes the same test on X11. Wayland is untested.</figcaption></figure>
+    </div>
+    <div class="early rise">
+      <p><strong>This is version 0.1, and it is early.</strong> Those tests use a scripted model. With two small local models, Freefall filled in the form correctly, then clicked OK in another window instead of stopping. Use the largest model you can, and expect rough edges.</p>
+    </div>
+  </section>
+
+  <div class="open" data-sky="1.0,.05,0" aria-hidden="true"></div>
+
+  <section class="ripcord" id="ripcord" data-sky=".8,.02,0">
+    <svg class="dome" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path class="c0" d="M0.0 201L0.0 200.0 13.3 161.7 26.7 146.1 40.0 134.3 53.3 124.5 66.7 115.9 80.0 108.4 93.3 101.5 106.7 95.2 120.0 89.4 133.3 84.1 146.7 79.0 160.0 74.3 L160.0 201Z"/><path class="c1" d="M160.0 201L160.0 74.3 173.3 69.8 186.7 65.6 200.0 61.7 213.3 57.9 226.7 54.3 240.0 50.9 253.3 47.7 266.7 44.6 280.0 41.7 293.3 38.9 306.7 36.2 320.0 33.7 L320.0 201Z"/><path class="c0" d="M320.0 201L320.0 33.7 333.3 31.3 346.7 29.0 360.0 26.8 373.3 24.7 386.7 22.7 400.0 20.8 413.3 19.0 426.7 17.4 440.0 15.7 453.3 14.2 466.7 12.8 480.0 11.4 L480.0 201Z"/><path class="c1" d="M480.0 201L480.0 11.4 493.3 10.2 506.7 9.0 520.0 7.9 533.3 6.8 546.7 5.9 560.0 5.0 573.3 4.2 586.7 3.5 600.0 2.8 613.3 2.2 626.7 1.7 640.0 1.2 L640.0 201Z"/><path class="c0" d="M640.0 201L640.0 1.2 653.3 0.9 666.7 0.5 680.0 0.3 693.3 0.1 706.7 0.0 720.0 0.0 733.3 0.0 746.7 0.1 760.0 0.3 773.3 0.5 786.7 0.9 800.0 1.2 L800.0 201Z"/><path class="c1" d="M800.0 201L800.0 1.2 813.3 1.7 826.7 2.2 840.0 2.8 853.3 3.5 866.7 4.2 880.0 5.0 893.3 5.9 906.7 6.8 920.0 7.9 933.3 9.0 946.7 10.2 960.0 11.4 L960.0 201Z"/><path class="c0" d="M960.0 201L960.0 11.4 973.3 12.8 986.7 14.2 1000.0 15.7 1013.3 17.4 1026.7 19.0 1040.0 20.8 1053.3 22.7 1066.7 24.7 1080.0 26.8 1093.3 29.0 1106.7 31.3 1120.0 33.7 L1120.0 201Z"/><path class="c1" d="M1120.0 201L1120.0 33.7 1133.3 36.2 1146.7 38.9 1160.0 41.7 1173.3 44.6 1186.7 47.7 1200.0 50.9 1213.3 54.3 1226.7 57.9 1240.0 61.7 1253.3 65.6 1266.7 69.8 1280.0 74.3 L1280.0 201Z"/><path class="c0" d="M1280.0 201L1280.0 74.3 1293.3 79.0 1306.7 84.1 1320.0 89.4 1333.3 95.2 1346.7 101.5 1360.0 108.4 1373.3 115.9 1386.7 124.5 1400.0 134.3 1413.3 146.1 1426.7 161.7 1440.0 200.0 L1440.0 201Z"/></svg>
+    <div class="cloth">
+      <div class="inner">
+        <div class="words">
+          <h2 class="rise">You keep the <span>ripcord.</span></h2>
+          <p class="rise">Freefall stops and asks before it does something you can’t take back. Those checks are written in code, so the model can’t talk its way past them.</p>
+          <p class="rise">Press Escape twice, or just move the mouse, and it lets go at once.</p>
+        </div>
+        <div class="card rise" data-ui>
+          <p class="q">Allow sending a message?</p>
+          <p>Click “Send” in Mail</p>
+          <div><span>Don’t allow</span><span class="primary">Allow</span></div>
+        </div>
+        <p class="first rise">It asks you before:</p>
+        <ul class="asks">
+          <li class="rise">Sending a message</li><li class="rise">Posting in public</li><li class="rise">Paying for anything</li><li class="rise">Deleting files</li><li class="rise">Running a command</li><li class="rise">Typing a password</li><li class="rise">Signing you out</li>
+        </ul>
+        <p class="limit rise">It spots these by name, such as a button called Send or Pay, so an oddly named one can slip by. Turn on “Ask before every action” and nothing moves without your yes.</p>
+      </div>
+    </div>
+    <svg class="hem" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path class="c0" d="M0.0 -1H160.0V4Q80.0 74 0.0 4Z"/><path class="c1" d="M160.0 -1H320.0V4Q240.0 74 160.0 4Z"/><path class="c0" d="M320.0 -1H480.0V4Q400.0 74 320.0 4Z"/><path class="c1" d="M480.0 -1H640.0V4Q560.0 74 480.0 4Z"/><path class="c0" d="M640.0 -1H800.0V4Q720.0 74 640.0 4Z"/><path class="c1" d="M800.0 -1H960.0V4Q880.0 74 800.0 4Z"/><path class="c0" d="M960.0 -1H1120.0V4Q1040.0 74 960.0 4Z"/><path class="c1" d="M1120.0 -1H1280.0V4Q1200.0 74 1120.0 4Z"/><path class="c0" d="M1280.0 -1H1440.0V4Q1360.0 74 1280.0 4Z"/></svg>
+  </section>
+
+  <section class="land" id="get" data-sky=".13,.10,0">
+    <div class="swing">
+      <svg class="lines" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 0L567.0 400"/><path d="M160.0 0L601.0 400"/><path d="M320.0 0L635.0 400"/><path d="M480.0 0L669.0 400"/><path d="M640.0 0L703.0 400"/><path d="M800.0 0L737.0 400"/><path d="M960.0 0L771.0 400"/><path d="M1120.0 0L805.0 400"/><path d="M1280.0 0L839.0 400"/><path d="M1440.0 0L873.0 400"/></svg>
+      <div class="pack">
+        <h2>Get Freefall</h2>
+        <p>The first public release isn’t out yet. When it is, the installers for macOS, Windows and Linux and all of the source code will be right here, free under the MIT licence.</p>
+        <a class="button" href="#top" id="again">Try the demo again</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">Freefall</p>
+  <div>
+    <p>Free and open source, MIT licence. An independent project, not connected to OpenAI or any model provider.</p>
+    <p>The sky is drawn live in your browser. <a href="https://github.com/arjunkshah12345-hash/freefall-site">See how this site is made</a></p>
+  </div>
+</footer>
+
+<div id="cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2.500 20 12l-7.200 1.600L9.600 20.500z"/></svg><i></i></div>
+</body>
+</html>
