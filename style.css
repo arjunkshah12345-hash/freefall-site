@@ -99,6 +99,7 @@ h1 { grid-column: 1 / -1; font-size: min(9.15vw, 25svh); margin-left: -.04em; }
 .stage li { padding: 14px 16px; border-radius: 12px; background: #f0efed; transition: background .25s, color .25s, opacity .25s; }
 .stage li.now { background: var(--cloth); color: #fff; } .stage li.wait { opacity: .35; }
 figcaption { margin-top: 14px; font-size: 16px; font-weight: 500; }
+.how figcaption { background: var(--navy); border-radius: 12px; padding: 10px 16px; width: fit-content; }
 
 .models { color: var(--navy); min-height: 130svh; padding-top: 16svh; padding-bottom: 42svh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
 .models h2 { grid-column: 1 / -1; font-size: clamp(38px, 9.4vw, 164px); margin-left: -.04em; }
@@ -128,7 +129,7 @@ dd { margin: 0; font-size: clamp(17px, 1.4vw, 21px); font-weight: 500; max-width
 .cloth { background: repeating-linear-gradient(90deg, var(--cloth) 0 calc(100% / 9), var(--cloth2) calc(100% / 9) calc(200% / 9)); }
 .inner { padding: clamp(20px, 4vh, 48px) var(--edge) 9svh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: clamp(36px, 7vh, 80px); }
 .ripcord .words { grid-column: 1 / span 7; display: grid; gap: 24px; align-content: start; }
-.ripcord .words h2 { width: max-content; max-width: calc(100vw - 2 * var(--edge)); margin-bottom: 8px; }
+.ripcord .words h2 { width: max-content; max-width: calc(100vw - 2 * var(--edge)); margin-bottom: clamp(8px, 4vw, 64px); }
 .ripcord .words p { font-size: clamp(18px, 1.55vw, 23px); line-height: 1.42; font-weight: 500; max-width: 32em; }
 .card { grid-column: 8 / -1; align-self: end; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 24px; font-size: 19px; }
 .card .q { font-size: 24px; }
