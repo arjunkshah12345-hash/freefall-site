@@ -147,6 +147,12 @@ dd { margin: 0; font-size: clamp(17px, 1.4vw, 21px); font-weight: 500; max-width
 .pack { background: #fff; color: var(--navy); width: min(700px, calc(100vw - 2 * var(--edge))); border-radius: 22px; padding: clamp(24px, 3.4vw, 48px); margin-top: -2px; display: grid; gap: 20px; justify-items: start; }
 .pack h2 { font-size: clamp(38px, 5.6vw, 84px); }
 .pack p { font-size: 20px; line-height: 1.42; }
+.pack > *, .builds > * { max-width: 100%; min-width: 0; } .pack p a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.picks { display: flex; background: #e3ebf7; border-radius: 99px; padding: 5px; } .picks[hidden], .builds [hidden] { display: none; }
+.picks button { font: inherit; font-weight: 650; color: var(--navy); background: none; border: 0; border-radius: 99px; padding: 10px 20px; cursor: pointer; transition: background .2s; } .picks button:hover { background: #d3dff1; } .picks button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.builds { display: grid; gap: 34px; width: 100%; } .builds > div { display: grid; gap: 14px; justify-items: start; } .builds h3 { font-size: 28px; } .pack .builds.one h3 { display: none; } .pack .builds p { font-size: 17px; }
+.files { display: flex; flex-wrap: wrap; gap: 10px; }
+.cmd { display: flex; align-items: center; width: 100%; min-width: 0; background: var(--navy); color: #fff; border-radius: 12px; overflow: hidden; } .cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 500 15px/1.4 ui-monospace, Menlo, Consolas, monospace; padding: 16px 18px; scrollbar-width: none; } .cmd button { font: inherit; font-size: 16px; font-weight: 650; align-self: stretch; min-width: 92px; padding: 0 16px; background: #c4d6f2; color: var(--navy); border: 0; cursor: pointer; } .cmd button:hover { background: #fff; }
 .button { font-weight: 700; text-decoration: none; padding: 14px 24px; font-size: 18px; transition: background .2s, transform .2s var(--ease); }
 .button:hover { background: #a92f03; } .button:active { transform: scale(.97); }
 

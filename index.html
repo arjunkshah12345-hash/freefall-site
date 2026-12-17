@@ -136,8 +136,32 @@
       <svg class="lines" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 0L567.0 400"/><path d="M160.0 0L601.0 400"/><path d="M320.0 0L635.0 400"/><path d="M480.0 0L669.0 400"/><path d="M640.0 0L703.0 400"/><path d="M800.0 0L737.0 400"/><path d="M960.0 0L771.0 400"/><path d="M1120.0 0L805.0 400"/><path d="M1280.0 0L839.0 400"/><path d="M1440.0 0L873.0 400"/></svg>
       <div class="pack">
         <h2>Get Freefall</h2>
-        <p>The first public release isn’t out yet. When it is, the installers for macOS, Windows and Linux and all of the source code will be right here, free under the MIT licence.</p>
-        <a class="button" href="#top" id="again">Try the demo again</a>
+        <p>Version 0.1, free under the MIT licence. It’s an early release, so keep an eye on it.</p>
+        <div class="picks" role="group" aria-label="Your system" hidden><button type="button" id="pick-mac" data-os="mac">Mac</button><button type="button" id="pick-win" data-os="win">Windows</button><button type="button" id="pick-linux" data-os="linux">Linux</button></div>
+        <div class="builds">
+          <div id="os-mac">
+            <h3>Mac</h3>
+            <div class="files"><a class="button" href="https://github.com/arjunkshah12345-hash/freefall/releases/latest/download/Freefall-mac-arm64.dmg">For Apple silicon</a><a class="button" href="https://github.com/arjunkshah12345-hash/freefall/releases/latest/download/Freefall-mac-intel.dmg">For Intel Macs</a></div>
+            <p>Or paste this into Terminal:</p>
+            <div class="cmd"><code>curl -fsSL https://arjunkshah12345-hash.github.io/freefall-site/install.sh | sh</code><button type="button" hidden>Copy</button></div>
+            <p>The app isn’t signed by Apple. If you download it here, macOS will block it once: allow it in System Settings, Privacy &amp; Security, Open Anyway. The command skips that step.</p>
+          </div>
+          <div id="os-win">
+            <h3>Windows</h3>
+            <div class="files"><a class="button" href="https://github.com/arjunkshah12345-hash/freefall/releases/latest/download/Freefall-windows-x64-setup.exe">Download for Windows</a></div>
+            <p>Or paste this into PowerShell:</p>
+            <div class="cmd"><code>irm https://arjunkshah12345-hash.github.io/freefall-site/install.ps1 | iex</code><button type="button" hidden>Copy</button></div>
+            <p>The installer isn’t signed by Microsoft. If Windows warns you, choose More info, then Run anyway.</p>
+          </div>
+          <div id="os-linux">
+            <h3>Linux</h3>
+            <div class="files"><a class="button" href="https://github.com/arjunkshah12345-hash/freefall/releases/latest/download/Freefall-linux-x64.deb">Download .deb</a><a class="button" href="https://github.com/arjunkshah12345-hash/freefall/releases/latest/download/Freefall-linux-x64.AppImage">Download AppImage</a></div>
+            <p>Or paste this into a terminal:</p>
+            <div class="cmd"><code>curl -fsSL https://arjunkshah12345-hash.github.io/freefall-site/install.sh | sh</code><button type="button" hidden>Copy</button></div>
+            <p>Needs Ubuntu 24.04, Fedora 40 or newer, on a 64-bit Intel or AMD computer. Tested on X11, not yet on Wayland.</p>
+          </div>
+        </div>
+        <p><a href="https://github.com/arjunkshah12345-hash/freefall">Read the source code</a></p>
       </div>
     </div>
   </section>
@@ -147,7 +171,7 @@
   <p class="big cloud" aria-hidden="true">Freefall</p>
   <div>
     <p>Free and open source, MIT licence. An independent project, not connected to OpenAI or any model provider.</p>
-    <p>The sky is drawn live in your browser. <a href="https://github.com/arjunkshah12345-hash/freefall-site">See how this site is made</a></p>
+    <p><a href="https://github.com/arjunkshah12345-hash/freefall">Freefall on GitHub</a>. The sky is drawn live in your browser. <a href="https://github.com/arjunkshah12345-hash/freefall-site">See how this site is made</a></p>
   </div>
 </footer>
 

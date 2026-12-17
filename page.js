@@ -212,7 +212,22 @@ addEventListener("keydown", (e) => {
 });
 // As in the app: take the wheel and it lets go.
 for (const type of ["wheel", "touchmove"]) addEventListener(type, () => { if (job && !row.querySelector(".approval")) job.stop(); }, { passive: true });
-$("#again").addEventListener("click", () => setTimeout(() => say.focus({ preventScroll: true }), 50));
+/* Downloads: show the visitor's own system first, with the others one click away. */
+{
+  const ua = navigator.userAgent, phone = /iPhone|iPad|Android/i.test(ua);
+  const mine = /Windows/i.test(ua) ? "win" : /Linux|X11/i.test(ua) && !phone ? "linux" : "mac";
+  const picks = [...document.querySelectorAll(".picks button")];
+  const pick = (os) => picks.forEach((b) => { const on = b.dataset.os === os; b.setAttribute("aria-pressed", on); $("#os-" + b.dataset.os).hidden = !on; });
+  $(".picks").hidden = false; $(".builds").classList.add("one"); pick(mine);
+  picks.forEach((b) => b.addEventListener("click", () => pick(b.dataset.os)));
+  if (navigator.clipboard) document.querySelectorAll(".cmd button").forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = "Copied"; } catch { getSelection().selectAllChildren(b.previousElementSibling); b.textContent = "Selected"; }
+      setTimeout(() => { b.textContent = "Copy"; }, 1600);
+    });
+  });
+}
 
 /* The dialog figure plays while you can see it, and rests finished. */
 const stage = $("#stage"), typed = $("#typed"), field = $(".field"), ok = $("#ok"), figCur = $("#fig-cur"), steps = [...$("#steps").children];
